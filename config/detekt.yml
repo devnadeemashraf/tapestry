@@ -1,0 +1,52 @@
+# Added on top of detekt's defaults. Every exception says why.
+config:
+  validation: true
+
+complexity:
+  LongParameterList:
+    # Composables take their state and callbacks as parameters.
+    ignoreAnnotated: ['Composable']
+    ignoreDefaultParameters: true
+  LongMethod:
+    allowedLines: 70
+    ignoreAnnotated: ['Composable']
+  CyclomaticComplexMethod:
+    ignoreSimpleWhenEntries: true
+    ignoreAnnotated: ['Composable']
+  TooManyFunctions:
+    active: false
+
+naming:
+  FunctionNaming:
+    # Tests are named in plain words.
+    ignoreAnnotated: ['Composable', 'Test']
+  TopLevelPropertyNaming:
+    constantPattern: '[A-Z][A-Za-z0-9_]*'
+  MatchingDeclarationName:
+    active: false
+
+Compose:
+  CompositionLocalAllowlist:
+    # Colour roles Material has no slot for.
+    allowedCompositionLocals: ['LocalSky']
+
+style:
+  MaxLineLength:
+    maxLineLength: 160
+  # Offsets in a card record, colours and layout sizes are clearer in place than as named constants.
+  MagicNumber:
+    active: false
+  ReturnCount:
+    max: 6
+  LoopWithTooManyJumpStatements:
+    maxJumpCount: 4
+  DestructuringDeclarationWithTooManyEntries:
+    active: false
+
+exceptions:
+  # A card can fail in ways nobody has seen. The scan reports those and never crashes.
+  TooGenericExceptionCaught:
+    active: false
+  # Scan failures become a message for the rider, so the exception ends there on purpose.
+  SwallowedException:
+    active: false

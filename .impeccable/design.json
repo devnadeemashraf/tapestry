@@ -1,0 +1,702 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T11:18:47.721Z",
+  "title": "Design System: Tapestry",
+  "extensions": {
+    "colorMeta": {
+      "cobalt-sky": {
+        "role": "primary",
+        "displayName": "Cobalt Sky",
+        "canonical": "#1C4FD8",
+        "tonalRamp": [
+          "oklch(15% 0.097 264.1)",
+          "oklch(27% 0.151 264.1)",
+          "oklch(39% 0.195 264.1)",
+          "oklch(50% 0.216 264.1)",
+          "oklch(62% 0.205 264.1)",
+          "oklch(73% 0.162 264.1)",
+          "oklch(84% 0.097 264.1)",
+          "oklch(95% 0.032 264.1)"
+        ]
+      },
+      "cobalt-sky-night": {
+        "role": "primary",
+        "displayName": "Cobalt Sky Night",
+        "canonical": "#1A3FAE",
+        "tonalRamp": [
+          "oklch(15% 0.082 265.0)",
+          "oklch(27% 0.127 265.0)",
+          "oklch(39% 0.164 265.0)",
+          "oklch(50% 0.182 265.0)",
+          "oklch(62% 0.173 265.0)",
+          "oklch(73% 0.136 265.0)",
+          "oklch(84% 0.082 265.0)",
+          "oklch(95% 0.027 265.0)"
+        ]
+      },
+      "action-night": {
+        "role": "primary",
+        "displayName": "Action Night",
+        "canonical": "#ABC0FF",
+        "tonalRamp": [
+          "oklch(15% 0.042 270.0)",
+          "oklch(27% 0.065 270.0)",
+          "oklch(39% 0.083 270.0)",
+          "oklch(50% 0.092 270.0)",
+          "oklch(62% 0.088 270.0)",
+          "oklch(73% 0.069 270.0)",
+          "oklch(84% 0.042 270.0)",
+          "oklch(95% 0.014 270.0)"
+        ]
+      },
+      "on-action-night": {
+        "role": "primary",
+        "displayName": "On Action Night",
+        "canonical": "#0A2472",
+        "tonalRamp": [
+          "oklch(15% 0.062 264.7)",
+          "oklch(27% 0.096 264.7)",
+          "oklch(39% 0.124 264.7)",
+          "oklch(50% 0.137 264.7)",
+          "oklch(62% 0.131 264.7)",
+          "oklch(73% 0.103 264.7)",
+          "oklch(84% 0.062 264.7)",
+          "oklch(95% 0.021 264.7)"
+        ]
+      },
+      "thread-magenta": {
+        "role": "secondary",
+        "displayName": "Thread Magenta",
+        "canonical": "#D81E63",
+        "tonalRamp": [
+          "oklch(15% 0.097 6.9)",
+          "oklch(27% 0.152 6.9)",
+          "oklch(39% 0.195 6.9)",
+          "oklch(50% 0.217 6.9)",
+          "oklch(62% 0.206 6.9)",
+          "oklch(73% 0.162 6.9)",
+          "oklch(84% 0.097 6.9)",
+          "oklch(95% 0.032 6.9)"
+        ]
+      },
+      "thread-magenta-night": {
+        "role": "secondary",
+        "displayName": "Thread Magenta Night",
+        "canonical": "#F2598F",
+        "tonalRamp": [
+          "oklch(15% 0.087 1.9)",
+          "oklch(27% 0.135 1.9)",
+          "oklch(39% 0.173 1.9)",
+          "oklch(50% 0.193 1.9)",
+          "oklch(62% 0.183 1.9)",
+          "oklch(73% 0.144 1.9)",
+          "oklch(84% 0.087 1.9)",
+          "oklch(95% 0.029 1.9)"
+        ]
+      },
+      "kite-magenta": {
+        "role": "secondary",
+        "displayName": "Kite Magenta",
+        "canonical": "#DB1F64",
+        "tonalRamp": [
+          "oklch(15% 0.098 7.2)",
+          "oklch(27% 0.153 7.2)",
+          "oklch(39% 0.197 7.2)",
+          "oklch(50% 0.219 7.2)",
+          "oklch(62% 0.208 7.2)",
+          "oklch(73% 0.164 7.2)",
+          "oklch(84% 0.098 7.2)",
+          "oklch(95% 0.033 7.2)"
+        ]
+      },
+      "marigold": {
+        "role": "tertiary",
+        "displayName": "Marigold",
+        "canonical": "#FFB01F",
+        "tonalRamp": [
+          "oklch(15% 0.074 75.1)",
+          "oklch(27% 0.116 75.1)",
+          "oklch(39% 0.149 75.1)",
+          "oklch(50% 0.165 75.1)",
+          "oklch(62% 0.157 75.1)",
+          "oklch(73% 0.124 75.1)",
+          "oklch(84% 0.074 75.1)",
+          "oklch(95% 0.025 75.1)"
+        ]
+      },
+      "marigold-hover": {
+        "role": "tertiary",
+        "displayName": "Marigold Hover",
+        "canonical": "#FFC24F",
+        "tonalRamp": [
+          "oklch(15% 0.066 80.1)",
+          "oklch(27% 0.102 80.1)",
+          "oklch(39% 0.131 80.1)",
+          "oklch(50% 0.146 80.1)",
+          "oklch(62% 0.139 80.1)",
+          "oklch(73% 0.109 80.1)",
+          "oklch(84% 0.066 80.1)",
+          "oklch(95% 0.022 80.1)"
+        ]
+      },
+      "marigold-figure": {
+        "role": "tertiary",
+        "displayName": "Marigold Figure",
+        "canonical": "#FFC757",
+        "tonalRamp": [
+          "oklch(15% 0.064 82.0)",
+          "oklch(27% 0.099 82.0)",
+          "oklch(39% 0.128 82.0)",
+          "oklch(50% 0.142 82.0)",
+          "oklch(62% 0.135 82.0)",
+          "oklch(73% 0.106 82.0)",
+          "oklch(84% 0.064 82.0)",
+          "oklch(95% 0.021 82.0)"
+        ]
+      },
+      "leaf": {
+        "role": "tertiary",
+        "displayName": "Leaf",
+        "canonical": "#08784F",
+        "tonalRamp": [
+          "oklch(15% 0.050 160.5)",
+          "oklch(27% 0.078 160.5)",
+          "oklch(39% 0.100 160.5)",
+          "oklch(50% 0.111 160.5)",
+          "oklch(62% 0.106 160.5)",
+          "oklch(73% 0.084 160.5)",
+          "oklch(84% 0.050 160.5)",
+          "oklch(95% 0.017 160.5)"
+        ]
+      },
+      "leaf-night": {
+        "role": "tertiary",
+        "displayName": "Leaf Night",
+        "canonical": "#0B5F42",
+        "tonalRamp": [
+          "oklch(15% 0.040 163.2)",
+          "oklch(27% 0.062 163.2)",
+          "oklch(39% 0.080 163.2)",
+          "oklch(50% 0.089 163.2)",
+          "oklch(62% 0.084 163.2)",
+          "oklch(73% 0.067 163.2)",
+          "oklch(84% 0.040 163.2)",
+          "oklch(95% 0.013 163.2)"
+        ]
+      },
+      "on-leaf-night": {
+        "role": "tertiary",
+        "displayName": "On Leaf Night",
+        "canonical": "#E2FFF1",
+        "tonalRamp": [
+          "oklch(15% 0.016 165.0)",
+          "oklch(27% 0.025 165.0)",
+          "oklch(39% 0.032 165.0)",
+          "oklch(50% 0.035 165.0)",
+          "oklch(62% 0.034 165.0)",
+          "oklch(73% 0.026 165.0)",
+          "oklch(84% 0.016 165.0)",
+          "oklch(95% 0.005 165.0)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#14204A",
+        "tonalRamp": [
+          "oklch(15% 0.036 268.4)",
+          "oklch(27% 0.056 268.4)",
+          "oklch(39% 0.072 268.4)",
+          "oklch(50% 0.080 268.4)",
+          "oklch(62% 0.076 268.4)",
+          "oklch(73% 0.060 268.4)",
+          "oklch(84% 0.036 268.4)",
+          "oklch(95% 0.012 268.4)"
+        ]
+      },
+      "ink-night": {
+        "role": "neutral",
+        "displayName": "Ink Night",
+        "canonical": "#E4EAFF",
+        "tonalRamp": [
+          "oklch(15% 0.013 273.1)",
+          "oklch(27% 0.020 273.1)",
+          "oklch(39% 0.026 273.1)",
+          "oklch(50% 0.029 273.1)",
+          "oklch(62% 0.028 273.1)",
+          "oklch(73% 0.022 273.1)",
+          "oklch(84% 0.013 273.1)",
+          "oklch(95% 0.004 273.1)"
+        ]
+      },
+      "quiet-ink": {
+        "role": "neutral",
+        "displayName": "Quiet Ink",
+        "canonical": "#46537F",
+        "tonalRamp": [
+          "oklch(15% 0.033 270.7)",
+          "oklch(27% 0.052 270.7)",
+          "oklch(39% 0.067 270.7)",
+          "oklch(50% 0.074 270.7)",
+          "oklch(62% 0.070 270.7)",
+          "oklch(73% 0.056 270.7)",
+          "oklch(84% 0.033 270.7)",
+          "oklch(95% 0.011 270.7)"
+        ]
+      },
+      "quiet-ink-night": {
+        "role": "neutral",
+        "displayName": "Quiet Ink Night",
+        "canonical": "#B3BEE4",
+        "tonalRamp": [
+          "oklch(15% 0.025 272.4)",
+          "oklch(27% 0.039 272.4)",
+          "oklch(39% 0.050 272.4)",
+          "oklch(50% 0.055 272.4)",
+          "oklch(62% 0.052 272.4)",
+          "oklch(73% 0.041 272.4)",
+          "oklch(84% 0.025 272.4)",
+          "oklch(95% 0.008 272.4)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#EEF3FF",
+        "tonalRamp": [
+          "oklch(15% 0.008 267.8)",
+          "oklch(27% 0.012 267.8)",
+          "oklch(39% 0.015 267.8)",
+          "oklch(50% 0.017 267.8)",
+          "oklch(62% 0.016 267.8)",
+          "oklch(73% 0.013 267.8)",
+          "oklch(84% 0.008 267.8)",
+          "oklch(95% 0.003 267.8)"
+        ]
+      },
+      "paper-night": {
+        "role": "neutral",
+        "displayName": "Paper Night",
+        "canonical": "#0B1230",
+        "tonalRamp": [
+          "oklch(15% 0.027 270.1)",
+          "oklch(27% 0.042 270.1)",
+          "oklch(39% 0.054 270.1)",
+          "oklch(50% 0.060 270.1)",
+          "oklch(62% 0.057 270.1)",
+          "oklch(73% 0.045 270.1)",
+          "oklch(84% 0.027 270.1)",
+          "oklch(95% 0.009 270.1)"
+        ]
+      },
+      "bar": {
+        "role": "neutral",
+        "displayName": "Bar",
+        "canonical": "#E2EAFF",
+        "tonalRamp": [
+          "oklch(15% 0.013 269.1)",
+          "oklch(27% 0.021 269.1)",
+          "oklch(39% 0.027 269.1)",
+          "oklch(50% 0.030 269.1)",
+          "oklch(62% 0.028 269.1)",
+          "oklch(73% 0.022 269.1)",
+          "oklch(84% 0.013 269.1)",
+          "oklch(95% 0.004 269.1)"
+        ]
+      },
+      "bar-night": {
+        "role": "neutral",
+        "displayName": "Bar Night",
+        "canonical": "#151F48",
+        "tonalRamp": [
+          "oklch(15% 0.035 269.9)",
+          "oklch(27% 0.054 269.9)",
+          "oklch(39% 0.070 269.9)",
+          "oklch(50% 0.077 269.9)",
+          "oklch(62% 0.074 269.9)",
+          "oklch(73% 0.058 269.9)",
+          "oklch(84% 0.035 269.9)",
+          "oklch(95% 0.012 269.9)"
+        ]
+      },
+      "selected": {
+        "role": "neutral",
+        "displayName": "Selected",
+        "canonical": "#CFDCFF",
+        "tonalRamp": [
+          "oklch(15% 0.023 269.3)",
+          "oklch(27% 0.035 269.3)",
+          "oklch(39% 0.045 269.3)",
+          "oklch(50% 0.050 269.3)",
+          "oklch(62% 0.048 269.3)",
+          "oklch(73% 0.038 269.3)",
+          "oklch(84% 0.023 269.3)",
+          "oklch(95% 0.008 269.3)"
+        ]
+      },
+      "selected-night": {
+        "role": "neutral",
+        "displayName": "Selected Night",
+        "canonical": "#2B3E7D",
+        "tonalRamp": [
+          "oklch(15% 0.049 268.3)",
+          "oklch(27% 0.076 268.3)",
+          "oklch(39% 0.098 268.3)",
+          "oklch(50% 0.109 268.3)",
+          "oklch(62% 0.104 268.3)",
+          "oklch(73% 0.082 268.3)",
+          "oklch(84% 0.049 268.3)",
+          "oklch(95% 0.016 268.3)"
+        ]
+      },
+      "rule-line": {
+        "role": "neutral",
+        "displayName": "Rule Line",
+        "canonical": "#BFCCF0",
+        "tonalRamp": [
+          "oklch(15% 0.024 269.6)",
+          "oklch(27% 0.037 269.6)",
+          "oklch(39% 0.047 269.6)",
+          "oklch(50% 0.052 269.6)",
+          "oklch(62% 0.050 269.6)",
+          "oklch(73% 0.039 269.6)",
+          "oklch(84% 0.024 269.6)",
+          "oklch(95% 0.008 269.6)"
+        ]
+      },
+      "rule-line-night": {
+        "role": "neutral",
+        "displayName": "Rule Line Night",
+        "canonical": "#34406F",
+        "tonalRamp": [
+          "oklch(15% 0.037 271.3)",
+          "oklch(27% 0.057 271.3)",
+          "oklch(39% 0.073 271.3)",
+          "oklch(50% 0.082 271.3)",
+          "oklch(62% 0.077 271.3)",
+          "oklch(73% 0.061 271.3)",
+          "oklch(84% 0.037 271.3)",
+          "oklch(95% 0.012 271.3)"
+        ]
+      },
+      "outline": {
+        "role": "neutral",
+        "displayName": "Outline",
+        "canonical": "#6B78A5",
+        "tonalRamp": [
+          "oklch(15% 0.032 271.6)",
+          "oklch(27% 0.050 271.6)",
+          "oklch(39% 0.064 271.6)",
+          "oklch(50% 0.071 271.6)",
+          "oklch(62% 0.068 271.6)",
+          "oklch(73% 0.053 271.6)",
+          "oklch(84% 0.032 271.6)",
+          "oklch(95% 0.011 271.6)"
+        ]
+      },
+      "outline-night": {
+        "role": "neutral",
+        "displayName": "Outline Night",
+        "canonical": "#7F8BB8",
+        "tonalRamp": [
+          "oklch(15% 0.031 272.8)",
+          "oklch(27% 0.048 272.8)",
+          "oklch(39% 0.062 272.8)",
+          "oklch(50% 0.069 272.8)",
+          "oklch(62% 0.066 272.8)",
+          "oklch(73% 0.052 272.8)",
+          "oklch(84% 0.031 272.8)",
+          "oklch(95% 0.010 272.8)"
+        ]
+      },
+      "thread-faint": {
+        "role": "neutral",
+        "displayName": "Thread Faint",
+        "canonical": "#7886B5",
+        "tonalRamp": [
+          "oklch(15% 0.028 271.0)",
+          "oklch(27% 0.044 271.0)",
+          "oklch(39% 0.056 271.0)",
+          "oklch(50% 0.062 271.0)",
+          "oklch(62% 0.059 271.0)",
+          "oklch(73% 0.047 271.0)",
+          "oklch(84% 0.028 271.0)",
+          "oklch(95% 0.009 271.0)"
+        ]
+      },
+      "thread-faint-night": {
+        "role": "neutral",
+        "displayName": "Thread Faint Night",
+        "canonical": "#6573A3",
+        "tonalRamp": [
+          "oklch(15% 0.034 271.3)",
+          "oklch(27% 0.054 271.3)",
+          "oklch(39% 0.069 271.3)",
+          "oklch(50% 0.077 271.3)",
+          "oklch(62% 0.073 271.3)",
+          "oklch(73% 0.057 271.3)",
+          "oklch(84% 0.034 271.3)",
+          "oklch(95% 0.011 271.3)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(15% 0.000 0.0)",
+          "oklch(27% 0.000 0.0)",
+          "oklch(39% 0.000 0.0)",
+          "oklch(50% 0.000 0.0)",
+          "oklch(62% 0.000 0.0)",
+          "oklch(73% 0.000 0.0)",
+          "oklch(84% 0.000 0.0)",
+          "oklch(95% 0.000 0.0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The balance on the home screen."
+      },
+      "display-medium": {
+        "displayName": "Display Medium",
+        "purpose": "The month's total on Insights."
+      },
+      "display-small": {
+        "displayName": "Display Small",
+        "purpose": "The discount percentage."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Lifetime saving, scan results and the first-run heading."
+      },
+      "headline-small": {
+        "displayName": "Headline Small",
+        "purpose": "App name, screen and sheet titles."
+      },
+      "title-large": {
+        "displayName": "Title Large",
+        "purpose": "Month and section headings, card nickname."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Trip names and amounts."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanations."
+      },
+      "body-medium": {
+        "displayName": "Body Medium",
+        "purpose": "Dates and secondary details."
+      },
+      "label-large": {
+        "displayName": "Label Large",
+        "purpose": "Buttons and chips."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chart keys and axis values."
+      },
+      "site-h1": {
+        "displayName": "Landing Hero",
+        "purpose": "Landing page headline."
+      },
+      "site-h2": {
+        "displayName": "Landing Heading",
+        "purpose": "Landing page sections."
+      },
+      "site-body": {
+        "displayName": "Landing Body",
+        "purpose": "Landing page copy."
+      }
+    },
+    "shadows": [
+      {
+        "name": "landing-back-card",
+        "value": "0 20px 50px #07134055",
+        "purpose": "Cards behind the front one on the landing page."
+      },
+      {
+        "name": "landing-phone-frame",
+        "value": "0 30px 60px -20px #14204a66",
+        "purpose": "Phone screenshots on the landing page."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-landing",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Landing knots over 0.5s and button lift over 0.2s."
+      },
+      {
+        "name": "thread-draw",
+        "value": "700ms tween",
+        "purpose": "The app thread draws in when a card is shown."
+      },
+      {
+        "name": "balance-count",
+        "value": "600ms tween",
+        "purpose": "The balance moves to its new value."
+      },
+      {
+        "name": "card-turn",
+        "value": "spring(dampingRatio 0.75, stiffness 180)",
+        "purpose": "Turning a card over."
+      },
+      {
+        "name": "card-return",
+        "value": "spring(dampingRatio 0.7, stiffness 260)",
+        "purpose": "A dragged card settling."
+      },
+      {
+        "name": "card-away",
+        "value": "170ms tween",
+        "purpose": "A swiped card leaving the stack."
+      },
+      {
+        "name": "tab-fade",
+        "value": "180ms fade in after 60ms, 60ms fade out",
+        "purpose": "Changing destination."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "landing-single-column",
+        "value": "860px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action on the page, such as scanning a card. Hover and focus approximate Material 3 states.",
+      "html": "<button class=\"ds-btn\">Scan card</button>",
+      "css": ".ds-btn{font-family:'Anek Latin',Anek,system-ui,sans-serif;font-variant-numeric:tabular-nums;font-weight:600;font-size:15px;line-height:20px;min-height:40px;padding:8px 24px;border:0;border-radius:9999px;background:#1C4FD8;color:#fff;cursor:pointer}.ds-btn:hover{background:#2E5DDB}.ds-btn:focus-visible{outline:3px solid #14204A;outline-offset:2px}.ds-btn:active{background:#3364DD}@media (prefers-color-scheme:dark){.ds-btn{background:#ABC0FF;color:#0A2472}.ds-btn:hover,.ds-btn:active{background:#9FB4F4}.ds-btn:focus-visible{outline-color:#E4EAFF}}"
+    },
+    {
+      "name": "Download Button",
+      "kind": "button",
+      "refersTo": "button-download",
+      "description": "The landing page action, used on a cobalt field.",
+      "html": "<div class=\"ds-sky\"><a class=\"ds-get\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M12 4v11m-5-5 5 5 5-5M5 20h14\"/></svg>Download for Android</a></div>",
+      "css": ".ds-sky{background:#1C4FD8;padding:32px}.ds-get{font-family:'Anek Latin',Anek,system-ui,sans-serif;font-variant-numeric:tabular-nums;display:inline-flex;gap:10px;align-items:center;min-height:60px;box-sizing:border-box;padding:4px 30px 0;border-radius:30px;background:#FFB01F;color:#14204A;font-weight:700;font-size:20px;text-decoration:none;transition:background .2s,translate .2s cubic-bezier(.16,1,.3,1)}.ds-get svg{margin-top:-4px}.ds-get:hover{background:#FFC24F;translate:0 -2px}.ds-get:active{translate:0 1px}.ds-get:focus-visible{outline:3px solid #FFB01F;outline-offset:4px}@media (prefers-reduced-motion:reduce){.ds-get{transition:none}}"
+    },
+    {
+      "name": "Kite Card",
+      "kind": "card",
+      "refersTo": "kite-card",
+      "description": "The travel card in Gulabi paper, on the sky.",
+      "html": "<div class=\"ds-field\"><div class=\"ds-card\"><svg viewBox=\"0 0 340 214\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path fill=\"#DB1F64\" d=\"M0 0h340v214H0z\"/><path d=\"M248-28 377 101 248 230 119 101Z\" fill=\"#FFB01F\"/><path d=\"M248 24 325 101 248 178 171 101Z\" fill=\"#DB1F64\"/><circle cx=\"248\" cy=\"101\" r=\"31\" fill=\"#EEF3FF\"/><path d=\"M248-28 377 101 312 88Z\" fill=\"#203A8C\" opacity=\".2\"/><path d=\"M248-28V230M119 101Q248-31 377 101\" fill=\"none\" stroke=\"#14204A\" stroke-opacity=\".75\" stroke-width=\"1.5\"/></svg><b>Office commute</b><small>Sample card</small><em>•••• 4821</em></div></div>",
+      "css": ".ds-field{background:#1C4FD8;padding:44px 30px 36px}.ds-card{font-family:'Anek Latin',Anek,system-ui,sans-serif;font-variant-numeric:tabular-nums;position:relative;width:min(100%,340px);aspect-ratio:1.586;margin:auto;color:#fff;transform:perspective(1500px) rotate(-3deg) rotateX(8deg);border-radius:20px;box-shadow:0 6px 0 #A8124A,0 20px 50px #07134055}.ds-card svg{position:absolute;inset:0;width:100%;height:100%;border-radius:20px}.ds-card b,.ds-card small,.ds-card em{position:absolute;left:20px;font-style:normal}.ds-card b{top:20px;width:5em;font-size:22px;line-height:25px;font-weight:700}.ds-card small{top:72px;font-size:15px}.ds-card em{bottom:20px;font-size:17px;font-weight:600}@media (prefers-color-scheme:dark){.ds-field{background:#1A3FAE}}"
+    },
+    {
+      "name": "Thread Row",
+      "kind": "custom",
+      "refersTo": "activity-row",
+      "description": "Trips and top-ups on the thread. Knot radius follows the fare.",
+      "html": "<div class=\"ds-list\"><button class=\"ds-row\" type=\"button\"><span class=\"ds-line\"></span><span class=\"ds-knot\" style=\"--r:7.2px\"></span><span class=\"ds-what\"><b>Govind Puri to Patel Chowk</b><small>Yesterday, 6:39 pm</small></span><b>₹27.00</b></button><button class=\"ds-row\" type=\"button\"><span class=\"ds-line\"></span><span class=\"ds-knot\" style=\"--r:7.8px\"></span><span class=\"ds-what\"><b>Sikanderpur to Patel Chowk</b><small>19 Dec, 9:08 pm</small></span><b>₹36.00</b></button><button class=\"ds-row\" type=\"button\"><span class=\"ds-line\"></span><span class=\"ds-top\" style=\"--r:0px\"></span><span class=\"ds-what\"><b>Top-up</b><small>By 21 Dec, 6:41 pm</small></span><b>+₹500.00</b></button></div>",
+      "css": ".ds-list{font-family:'Anek Latin',Anek,system-ui,sans-serif;font-variant-numeric:tabular-nums;--p:#EEF3FF;--i:#14204A;--q:#46537F;--t:#D81E63;background:var(--p);color:var(--i)}.ds-row{all:unset;box-sizing:border-box;position:relative;display:flex;align-items:center;gap:16px;width:100%;min-height:64px;padding:10px 24px 10px 56px;font-size:17px;line-height:24px;cursor:pointer}.ds-row:hover{background:color-mix(in srgb,var(--i) 8%,transparent)}.ds-row:focus-visible{outline:3px solid var(--i);outline-offset:-3px}.ds-row b{font-weight:600}.ds-what{flex:1}.ds-what b,.ds-what small{display:block}.ds-what small{font-size:15px;line-height:20px;color:var(--q)}.ds-line{position:absolute;left:31px;top:0;bottom:0;width:2px;background:var(--t)}.ds-row:last-child .ds-line{bottom:50%}.ds-knot,.ds-top{position:absolute;left:32px;top:50%}.ds-knot{width:calc(var(--r)*2);height:calc(var(--r)*2);translate:-50% -50%;border-radius:50%;background:var(--t);box-shadow:0 0 0 3px var(--p)}.ds-top{width:24px;height:24px;translate:-50% -50%;border-radius:50%;background:var(--p)}.ds-top::after{content:\"\";position:absolute;inset:3px;background:var(--i);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}@media (prefers-color-scheme:dark){.ds-list{--p:#0B1230;--i:#E4EAFF;--q:#B3BEE4;--t:#F2598F}}"
+    },
+    {
+      "name": "Filter Chips",
+      "kind": "chip",
+      "refersTo": "chip-selected",
+      "description": "Filters for the trip list.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">All</button><button class=\"ds-chip\" aria-pressed=\"false\">Trips</button><button class=\"ds-chip\" aria-pressed=\"false\">Top-ups</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px}.ds-chip{font-family:'Anek Latin',Anek,system-ui,sans-serif;font-variant-numeric:tabular-nums;font-weight:600;font-size:15px;height:32px;padding:0 16px;border-radius:8px;border:1px solid #BFCCF0;background:transparent;color:#46537F;cursor:pointer}.ds-chip[aria-pressed=true]{background:#CFDCFF;border-color:transparent;color:#14204A}.ds-chip:hover{border-color:#6B78A5}.ds-chip:focus-visible{outline:3px solid #1C4FD8;outline-offset:2px}@media (prefers-color-scheme:dark){.ds-chip{border-color:#34406F;color:#B3BEE4}.ds-chip[aria-pressed=true]{background:#2B3E7D;color:#E4EAFF}.ds-chip:focus-visible{outline-color:#ABC0FF}}"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "navigation-bar",
+      "description": "Three destinations. Only the selected one has full colour. Icons here are simplified from the app.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a href=\"#\" aria-current=\"page\"><i><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 4v3h16V8Z\"/></svg></i>Card</a><a href=\"#\"><i><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" d=\"M5 7v9a3.5 3.5 0 0 0 7 0V8a3.5 3.5 0 0 1 7 0v9M5 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm14 14a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z\"/></svg></i>Trips</a><a href=\"#\"><i><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"m3 18 6-7 5 4 7-8\"/></svg></i>Insights</a></nav>",
+      "css": ".ds-nav{font-family:'Anek Latin',Anek,system-ui,sans-serif;font-variant-numeric:tabular-nums;display:flex;height:80px;background:#E2EAFF}.ds-nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;line-height:16px;font-weight:600;color:#46537F;text-decoration:none}.ds-nav i{display:grid;place-items:center;width:56px;height:32px;border-radius:9999px}.ds-nav a:hover i{background:#D1DDFD}.ds-nav a[aria-current]{color:#1C4FD8}.ds-nav a[aria-current] i{background:#CFDCFF;color:#14204A}.ds-nav a:focus-visible{outline:3px solid #1C4FD8;outline-offset:-3px}@media (prefers-color-scheme:dark){.ds-nav{background:#151F48}.ds-nav a{color:#B3BEE4}.ds-nav a:hover i{background:#243062}.ds-nav a[aria-current]{color:#ABC0FF}.ds-nav a[aria-current] i{background:#2B3E7D;color:#E4EAFF}.ds-nav a:focus-visible{outline-color:#ABC0FF}}"
+    },
+    {
+      "name": "Savings Band",
+      "kind": "custom",
+      "refersTo": "savings-band",
+      "description": "Full-width estimate of what the card discount saved.",
+      "html": "<section class=\"ds-saved\"><h3>₹260.00 saved so far</h3><p>₹94.00 of it in December. Estimated from the fares you paid, assuming a 10% card discount.</p><button>Change discount</button></section>",
+      "css": ".ds-saved{font-family:'Anek Latin',Anek,system-ui,sans-serif;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;background:#08784F;color:#fff;padding:24px 24px 12px}.ds-saved h3{margin:0;font-size:28px;line-height:36px;font-weight:700}.ds-saved p{margin:0;font-size:16px;line-height:24px}.ds-saved button{align-self:flex-end;min-height:48px;padding:0 12px;border:0;border-radius:9999px;background:none;color:inherit;font:600 15px/20px 'Anek Latin',Anek,system-ui,sans-serif;cursor:pointer}.ds-saved button:hover{background:#ffffff14}.ds-saved button:focus-visible{outline:3px solid currentColor;outline-offset:-3px}@media (prefers-color-scheme:dark){.ds-saved{background:#0B5F42;color:#E2FFF1}}"
+    },
+    {
+      "name": "Kite Slider",
+      "kind": "input",
+      "description": "The landing page savings slider, on leaf.",
+      "html": "<div class=\"ds-leaf\"><input class=\"ds-range\" type=\"range\" min=\"100\" max=\"3000\" step=\"50\" value=\"900\" aria-label=\"Monthly spend\"></div>",
+      "css": ".ds-leaf{background:#08784F;padding:24px}.ds-range{appearance:none;width:100%;height:48px;margin:0;background:none;cursor:grab}.ds-range::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#fff 28%,#ffffff59 28%)}.ds-range::-moz-range-track{height:4px;border-radius:2px;background:#ffffff59}.ds-range::-moz-range-progress{height:4px;background:#fff}.ds-range::-webkit-slider-thumb{appearance:none;width:28px;height:28px;margin-top:-12px;background:#FFB01F;rotate:45deg;border:0;border-radius:4px}.ds-range::-moz-range-thumb{width:28px;height:28px;background:#FFB01F;rotate:45deg;border:0;border-radius:4px}.ds-range:hover::-webkit-slider-thumb{background:#FFC24F}.ds-range:focus-visible{outline:3px solid #FFB01F;outline-offset:4px;border-radius:6px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Kite on One Thread",
+    "overview": "Tapestry's world is called Patang, after the paper kites of Lucknow. The travel card is a kite made of flat tissue panels and bamboo, flying against a solid cobalt sky. One thread leaves its spine and runs down the page, and each trip is a knot tied on it. The same thread and the same card appear in the Android app and on the landing page.\n\nColour comes in whole fields: a cobalt sky, a pale sky-tinted page and, where money was saved, a leaf green band. The page itself is plain. Text and figures sit straight on it, without boxes around them, so the card is the only object with depth.\n\nThe app uses Material 3 controls in the Patang palette and typeface. It follows the phone's light or dark setting. At night the page turns navy and the sky deepens, while the kites keep their daytime colours.",
+    "keyCharacteristics": [
+      "A cobalt field with a tilted 3D stack of paper kite cards.",
+      "One continuous thread, white on colour fields and magenta on the page.",
+      "Large condensed figures with everything else in the same family at normal width.",
+      "Lists and figures on an open page, with no card grid.",
+      "A complete light and dark palette in the app. The landing page is light only."
+    ],
+    "rules": [
+      {
+        "name": "The Reserved Magenta Rule",
+        "body": "In the interface, magenta means the thread or the data tied to it. Controls are never magenta. Card art is exempt, because a kite is made of whatever paper it is made of.",
+        "section": "colors"
+      },
+      {
+        "name": "The Action Colour Rule",
+        "body": "Actions on the page are cobalt, or night action blue in the dark app. An action on a cobalt field needs another colour: the landing page uses marigold with ink text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Chart Pair Rule",
+        "body": "Magenta and leaf green are never paired as chart series, because they fail red-green colour-blind separation. Charts set magenta against a blue-grey neutral.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Biggest Number Rule",
+        "body": "Each app screen has at most one narrow display figure, and it answers the question the screen is about.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every app text style turns on tabular figures, so digits line up from row to row.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Amount Column Rule",
+        "body": "Amounts in a list align right in a single column. Nothing floats over that column, which is why the scan button sits under the balance.",
+        "section": "layout"
+      },
+      {
+        "name": "The Only Object Rule",
+        "body": "The card has thickness, tilt and shadow. Page content around it stays flat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep amounts in one right-aligned column, with tabular figures.",
+      "Do scale trip knots by fare, within the 4dp to 11dp radius range.",
+      "Do switch the thread to white wherever it crosses cobalt or leaf.",
+      "Do give every new colour role a light and a dark value in the app.",
+      "Do tell chart series apart by line style or a direct label as well as by colour.",
+      "Do keep the left half of a card face clear for its name and number.",
+      "Do say \"estimated\" beside a savings figure in the app."
+    ],
+    "donts": [
+      "Don't pair magenta and leaf green as chart series.",
+      "Don't use magenta for buttons, links or selected controls.",
+      "Don't put trips, totals or charts inside shadowed boxes.",
+      "Don't float a button over the amount column.",
+      "Don't recolour the kites for dark mode. Only the sky, page and interface change.",
+      "Don't use a near-black premium wallet look or a grid of stat cards, which the chosen direction refuses."
+    ]
+  }
+}

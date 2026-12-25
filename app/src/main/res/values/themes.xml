@@ -1,0 +1,11 @@
+<resources>
+    <color name="cobalt">#1C4FD8</color>
+    <style name="Theme.Tapestry" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#EEF3FF</item>
+    </style>
+    <style name="Theme.Tapestry.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/cobalt</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.Tapestry</item>
+    </style>
+</resources>

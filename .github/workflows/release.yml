@@ -1,0 +1,71 @@
+name: Release
+
+# Push a tag such as v1.2.3 to publish a signed APK.
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      # No build cache here: a release is always built from scratch.
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Work out the version
+        run: |
+          name="${GITHUB_REF_NAME#v}"
+          IFS=. read -r major minor patch <<< "$name"
+          echo "VERSION_NAME=$name" >> "$GITHUB_ENV"
+          echo "VERSION_CODE=$((major * 10000 + minor * 100 + patch))" >> "$GITHUB_ENV"
+
+      - name: Test
+        run: ./gradlew verify
+
+      - name: Build and sign
+        env:
+          KEYSTORE_BASE64: ${{ secrets.TAPESTRY_KEYSTORE_BASE64 }}
+          TAPESTRY_KEYSTORE_PASSWORD: ${{ secrets.TAPESTRY_KEYSTORE_PASSWORD }}
+          TAPESTRY_KEY_PASSWORD: ${{ secrets.TAPESTRY_KEYSTORE_PASSWORD }}
+          TAPESTRY_KEY_ALIAS: tapestry
+          TAPESTRY_KEYSTORE_FILE: ${{ runner.temp }}/release.jks
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::Signing secrets are missing. Run scripts/new-signing-key.ps1 first."
+            exit 1
+          fi
+          base64 --decode <<< "$KEYSTORE_BASE64" > "$TAPESTRY_KEYSTORE_FILE"
+          trap 'rm -f "$TAPESTRY_KEYSTORE_FILE"' EXIT
+          # The configuration cache could write secrets to disk, so it stays off.
+          ./gradlew :app:assembleRelease --no-configuration-cache \
+            -Ptapestry.versionName="$VERSION_NAME" -Ptapestry.versionCode="$VERSION_CODE"
+
+      - name: Check the signature
+        run: |
+          mkdir dist
+          cp app/build/outputs/apk/release/app-release.apk dist/tapestry.apk
+          apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$apksigner" verify --print-certs dist/tapestry.apk | tee certificate.txt
+          cd dist && sha256sum tapestry.apk > tapestry.apk.sha256
+
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/tapestry.apk
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/tapestry.apk dist/tapestry.apk.sha256 --title "Tapestry $VERSION_NAME" --generate-notes --verify-tag

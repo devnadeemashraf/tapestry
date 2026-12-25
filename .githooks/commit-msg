@@ -1,0 +1,7 @@
+#!/bin/sh
+# Conventional Commits, for example: "feat(ncmc): read the log location from the card"
+if ! head -n 1 "$1" | grep -qE '^((feat|fix|perf|refactor|test|docs|build|ci|chore|revert)(\([a-z-]+\))?!?: .{3,}|Merge .+|Revert .+)$'; then
+  echo 'Start the message with a type, such as "fix(core): count a penalty as spending".' >&2
+  echo 'Types: feat fix perf refactor test docs build ci chore revert' >&2
+  exit 1
+fi

@@ -1,0 +1,182 @@
+# operator|reader pattern|station. From NCMC_Reader_App (MIT), see licenses/.
+@0B177D|Chennai Metro
+@043630|Hyderabad Metro
+@010001|MTC Chennai
+@020001|Bengaluru Metro
+@050000|BMTC Bengaluru
+@041783|Delhi Metro
+@000000|DTC Delhi
+000000|??????|Bus Ticket
+010001|??????|Bus Ticket
+020001|004???|Baiyappanahalli
+020001|008???|Swami Vivekananda Road
+020001|00C???|Indira Nagar
+020001|010???|Halasuru
+020001|014???|Trinity
+020001|018???|Mahatma Gandhi Road
+020001|01C???|Cubbon Park
+020001|020???|Vidhana Soudha
+020001|024???|Central College
+020001|028???|Majestic
+020001|02C???|KSR City Rlwy Station
+020001|060???|Benniganahalli
+020001|064???|KR Pura
+020001|068???|Singayyanapalya
+020001|06C???|Garudacharpalya
+020001|070???|Hoodi
+020001|074???|Seetharampalya
+020001|078???|Kundalahalli
+020001|07C???|Nallurhalli
+020001|09C???|Nagasandra
+020001|0A0???|Dasarahalli
+020001|0A4???|Jalahalli
+020001|0A8???|Peenya Industry
+020001|0AC???|Peenya
+020001|0B0???|Goraguntepalya
+020001|0B4???|Yeshwantpur
+020001|0B8???|Sandal Soap Factory
+020001|0BC???|Mahalakshmi
+020001|0C0???|Rajajinagar
+020001|0C4???|Kuvempu Road
+020001|0C8???|Srirampura
+020001|0CC???|Sampige Road
+020001|0D4???|Chickpete
+020001|0D8???|Krishna Rajendra Market
+020001|0DC???|National College
+020001|0E0???|Lalbagh
+020001|0E4???|South End Circle
+020001|0E8???|Jayanagar
+020001|0EC???|Rashtreeya Vidyalaya Road
+020001|0F0???|Banashankari
+020001|0F4???|Jayaprakash Nagar
+020001|0F8???|Yelachenahalli
+020001|128???|BTM Layout
+041783|1016??|Kashmere Gate
+041783|101B??|Patel Chowk
+041783|101C??|JLN Stadium
+041783|101F??|Mandi House
+041783|1042??|Guru Tegh Bahadur Nagar
+041783|1043??|Anand Vihar ISBT
+041783|1055??|Jor Bagh
+041783|1062??|Sikanderpur
+041783|1066??|Central Secretariat
+041783|1068??|Central Secretariat
+041783|106F??|Govind Puri
+041783|1074??|Tughlakabad Station
+041783|1090??|Janpath
+041783|1092??|ITO
+041783|10A6??|Lal Quila
+041783|10D3??|Sarai Kale Khan-Nizamuddin
+041783|112D??|New Delhi
+041783|1133??|Yashobhoomi Dwarka Sector - 25
+043630|101???|Miyapur
+043630|102???|JNTU College
+043630|103???|KPHB Colony
+043630|104???|Kukatpally
+043630|105???|Dr. B. R. Ambedkar Balanagar
+043630|106???|Moosapet
+043630|107???|Bharat Nagar
+043630|108???|Erragadda
+043630|109???|ESI Hospital
+043630|110???|SR Nagar
+043630|111???|Ameerpet
+043630|112???|Punjagutta
+043630|113???|Irrum Manzil
+043630|114???|Khairatabad
+043630|115???|Lakdi-ka-Pul
+043630|116???|Assembly
+043630|117???|Nampally
+043630|118???|Gandhi Bhavan
+043630|119???|Osmania Medical College
+043630|120???|MG Bus Station
+043630|121???|Malakpet
+043630|122???|New Market
+043630|123???|Musarambagh
+043630|124???|Dilsukhnagar
+043630|125???|Chaitanyapuri
+043630|126???|Victoria Memorial
+043630|127???|L B Nagar
+043630|201???|JBS Parade Ground
+043630|202???|Secunderabad West
+043630|203???|Gandhi Hospital
+043630|204???|Musheerabad
+043630|205???|RTC X Roads
+043630|206???|Chikkadpally
+043630|207???|Narayanaguda
+043630|208???|Sultan Bazaar
+043630|209???|MG Bus Station
+043630|301???|Nagole
+043630|302???|Uppal
+043630|303???|Stadium
+043630|304???|NGRI
+043630|305???|Habsiguda
+043630|306???|Tarnaka
+043630|307???|Mettuguda
+043630|308???|Secunderabad East
+043630|309???|Parade Ground
+043630|310???|Paradise
+043630|311???|Rasoolpura
+043630|312???|Prakash Nagar
+043630|313???|Begumpet
+043630|314???|Ameerpet
+043630|315???|Madhura Nagar
+043630|316???|Yusufguda
+043630|317???|Road No.5 Jubilee Hills
+043630|318???|Jubilee Hills Check Post
+043630|319???|Peddamma Gudi
+043630|320???|Madhapur
+043630|321???|Durgam Cheruvu
+043630|322???|HITEC City
+043630|323???|Raidurg
+050000|??????|Bus Ticket
+0B177D|001???|Airport
+0B177D|002???|Meenambakkam
+0B177D|003???|OTA - Nanganallur Road
+0B177D|004???|Alandur
+0B177D|005???|Guindy
+0B177D|006???|Little Mount
+0B177D|007???|Saidapet
+0B177D|008???|Nandanam
+0B177D|009???|Teynampet
+0B177D|00A???|AG-DMS
+0B177D|00B???|Thousand Lights
+0B177D|00C???|LIC
+0B177D|00D???|Government Estate
+0B177D|00E???|Central
+0B177D|00F???|High Court
+0B177D|010???|Mannadi
+0B177D|011???|Washermanpet
+0B177D|012???|St.Thomas Mount
+0B177D|013???|Ekkattuthangal
+0B177D|014???|Ashok Nagar
+0B177D|015???|Vadapalani
+0B177D|016???|Arumbakkam
+0B177D|017???|CMBT
+0B177D|018???|Koyambedu
+0B177D|019???|Thirumangalam
+0B177D|01A???|Anna Nagar Tower
+0B177D|01B???|Anna Nagar East
+0B177D|01C???|Shenoy Nagar
+0B177D|01D???|Pachaiyappa's College
+0B177D|01E???|Kilpauk
+0B177D|01F???|Nehru Park
+0B177D|020???|Egmore
+0B177D|021???|Sir Thiyagaraya College
+0B177D|022???|Tondiarpet
+0B177D|023???|New Washermanpet
+0B177D|024???|Tollgate
+0B177D|025???|Kaladipet
+0B177D|026???|Thiruvotriyur
+0B177D|027???|Wimco Nagar
+0B177D|028???|Wimco Nagar Depot
+0B177D|029???|Thiruvotriyur Theradi
+0B177D|02A???|Porur Junction
+0B177D|02B???|Porur Bypass
+0B177D|02C???|Poonamallee Bypass
+0B177D|02D???|Poonamallee Bus Depot
+0B177D|02E???|Poonamallee GH
+0B177D|02F???|Karayanchavadi
+0B177D|030???|Kumananchavadi
+0B177D|031???|Kattupakkam
+0B177D|032???|Iyappanthangal
+0B177D|033???|Theliyaragaram

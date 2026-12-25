@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapestry: see what's left on your metro card</title>
+<meta name="description" content="Tap your RuPay NCMC metro card on your Android phone to see its balance, trips and spending. Free, open source and offline.">
+<meta name="theme-color" content="#1c4fd8">
+<meta property="og:title" content="Tapestry">
+<meta property="og:description" content="Tap your metro card on your phone. See the balance, every trip and what the month cost.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true">
+  <symbol id="gulabi" viewBox="0 0 340 214" preserveAspectRatio="none">
+    <rect width="340" height="214" fill="#db1f64"/>
+    <path d="M248-28 377 101 248 230 119 101Z" fill="#ffb01f"/><path d="M248 16 333 101 248 186 163 101Z" fill="#db150c"/><path d="M248 31 318 101 248 171 178 101Z" fill="#db1f64"/>
+    <circle cx="248" cy="101" r="31" fill="#eef3ff"/>
+    <path d="M248-28V230M119 101Q248-31 377 101" fill="none" stroke="#14204a" stroke-opacity=".75" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="dhaani" viewBox="0 0 340 214" preserveAspectRatio="none">
+    <rect width="340" height="214" fill="#08784f"/>
+    <path d="M248-28 119 101 248 230Z" fill="#eef3ff"/><path d="M248-28 377 101 248 230Z" fill="#ffb01f"/>
+    <path d="M141 79H248V123H141L119 101Z" fill="#1a4bd8"/><path d="M240 79H355L377 101 355 123H240Z" fill="#1c371a"/>
+    <path d="M248-28V230M119 101Q248-31 377 101" fill="none" stroke="#14204a" stroke-opacity=".75" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="basanti" viewBox="0 0 340 214" preserveAspectRatio="none">
+    <rect width="340" height="214" fill="#ffb01f"/>
+    <path d="M248-28 377 101H248Z" fill="#db1f64"/><path d="M377 101 248 230V101Z" fill="#eef3ff"/><path d="M248 230 119 101H248Z" fill="#db1f64"/><path d="M119 101 248-28V101Z" fill="#08784f"/><path d="M127 93H256V109H127L119 101ZM240-20 248-28 256-20V93H240Z" fill="#0b2a1e" opacity=".8"/>
+    <path d="M248-28V230M119 101Q248-31 377 101" fill="none" stroke="#14204a" stroke-opacity=".75" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+</svg>
+
+<div class="page">
+<svg class="thread" aria-hidden="true"><defs><clipPath id="on-dark"></clipPath><clipPath id="on-light"></clipPath></defs><path class="t-dark" clip-path="url(#on-dark)"/><path class="t-light" clip-path="url(#on-light)"/></svg>
+
+<header class="sky hero" data-dark>
+  <nav aria-label="Main">
+    <a class="name" href="#top" id="top">Tapestry</a>
+    <a class="plain" href="https://github.com/devnadeemashraf/tapestry"><svg width="20" height="20" aria-hidden="true"><use href="#github"/></svg>Source</a>
+  </nav>
+  <div class="deck" id="deck">
+    <div class="card back-2"><svg class="face"><use href="#basanti"/></svg></div>
+    <div class="card back-1"><svg class="face"><use href="#dhaani"/></svg></div>
+    <button class="card front" id="card" type="button" aria-label="Sample card. Turn it over">
+      <span class="solid">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <span class="side obverse"><svg class="face"><use href="#gulabi"/></svg><span class="sheen"></span><b>Office commute</b><small>Sample card</small><em>•••• 4821</em></span>
+        <span class="side reverse"><svg class="face" aria-hidden="true"><use href="#gulabi"/></svg><span>Card ending<b>4821</b></span><span>Type<b>Sample</b></span><span>Valid until<b>25 Dec 2030</b></span><span>Trips recorded<b>82</b></span></span>
+      </span>
+    </button>
+    <span id="spine"></span>
+  </div>
+  <div class="pitch">
+    <h1>See what's left on your metro card</h1>
+    <p>Tap a RuPay NCMC card on the back of your phone. Tapestry shows its balance, every trip it remembers and what the month cost you.</p>
+    <p class="get"><a class="button" id="get" data-download href="https://github.com/devnadeemashraf/tapestry/releases/latest/download/tapestry.apk"><svg width="22" height="22" aria-hidden="true"><use href="#down"/></svg>Download for Android</a> <span data-release>Free, for Android 8 and newer with NFC</span></p>
+    <p class="early">Early version: reading hasn't been confirmed on a real card yet.</p>
+  </div>
+</header>
+
+<main>
+  <section class="trips">
+    <div class="copy">
+      <h2 data-knot="9">Your trips, tied to one thread</h2>
+      <p>The card keeps a short log of gate taps. Tapestry pairs them into trips, spots your top-ups and saves the lot, so your history lasts long after the card forgets it.</p>
+      <p>A bigger fare ties a bigger knot. Name a station once and every trip through that gate uses the name.</p>
+    </div>
+    <figure><img class="screen" src="img/trips.png" width="1130" height="2450" alt="Tapestry's trip list for December, with fares, times and a top-up, using sample data" loading="lazy"><figcaption>Sample data</figcaption></figure>
+  </section>
+
+  <section class="saved" data-dark>
+    <div class="copy">
+      <h2 data-knot="13">The card discount adds up</h2>
+      <p>Lucknow Metro takes 10% off every trip on an NCMC card. The app works out your saving from the fares you really paid.</p>
+    </div>
+    <form class="sum" onsubmit="return false">
+      <label for="spend">If you spend <output id="spend-out" for="spend">₹900</output> a month</label>
+      <input id="spend" type="range" min="100" max="3000" step="50" value="900">
+      <p class="result" aria-live="polite">you keep <strong id="saved-out">₹1,200</strong> a year</p>
+    </form>
+  </section>
+
+  <section class="month">
+    <figure><img class="screen" src="img/insights.png" width="1130" height="2450" alt="Tapestry's insights for December: total spent, a line comparing it with November, and estimated savings, using sample data" loading="lazy"><figcaption>Sample data</figcaption></figure>
+    <div class="copy">
+      <h2 data-knot="9">Know where the month went</h2>
+      <p>Follow this month's spending against last month's, day by day. See which weekdays cost the most, and the routes you ride again and again.</p>
+      <p>The home screen also estimates how many more trips your balance covers, so you can top up before the gate says no.</p>
+    </div>
+  </section>
+
+  <section class="answers">
+    <h2 data-knot="7">Before you install it</h2>
+    <dl>
+      <div><dt>Can I tap my phone at the gate?</dt><dd>No. Only the card can pay, because its keys never leave the chip. Tapestry only reads it.</dd></div>
+      <div><dt>Can it add money?</dt><dd>No. Top up and update the card in your bank's app, then scan it in Tapestry to see the new balance.</dd></div>
+      <div><dt>Where does my data go?</dt><dd>Nowhere. The app has no internet permission, so it can't send anything. It keeps only the last four digits of your card number.</dd></div>
+      <div><dt>Will it read my card?</dt><dd>It's built for RuPay cards with the NCMC travel wallet. The format isn't published, so Tapestry relies on community research. It has passed tests against a simulated card, but reading a real one is <strong>not confirmed yet</strong>. If yours doesn't work, the app can copy a report for you to share.</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="sky" data-dark>
+  <div class="install">
+    <h2 data-knot="13">Get it on your phone</h2>
+    <ol>
+      <li>Download the APK on your Android phone.</li>
+      <li>Open it, and allow installs from your browser when Android asks.</li>
+      <li>Hold your metro card to the back of the phone.</li>
+    </ol>
+    <p class="get"><a class="button" data-download href="https://github.com/devnadeemashraf/tapestry/releases/latest/download/tapestry.apk"><svg width="22" height="22" aria-hidden="true"><use href="#down"/></svg>Download for Android</a> <a class="plain" href="https://github.com/devnadeemashraf/tapestry/releases">All releases and checksums</a></p>
+  </div>
+  <div class="colophon">
+    <p>Made by <a href="https://github.com/devnadeemashraf">Nadeem Ashraf</a>. <a href="https://github.com/devnadeemashraf/tapestry">Read the source</a>.</p>
+    <p>An independent project. Not affiliated with RuPay, NPCI, any bank or any metro.</p>
+  </div>
+</footer>
+</div>
+<script src="main.js" defer></script>
+</body>
+</html>

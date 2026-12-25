@@ -1,0 +1,3 @@
+#!/bin/sh
+# Fast checks before each commit. Fix formatting with: ./gradlew spotlessApply
+exec ./gradlew --quiet spotlessCheck detekt
