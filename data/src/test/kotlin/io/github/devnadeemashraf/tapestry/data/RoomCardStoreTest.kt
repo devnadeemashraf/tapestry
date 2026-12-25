@@ -6,15 +6,14 @@ import io.github.devnadeemashraf.tapestry.domain.StationBook
 import io.github.devnadeemashraf.tapestry.ncmc.CardSnapshot
 import io.github.devnadeemashraf.tapestry.wallet.CardStoreContract
 import io.github.devnadeemashraf.tapestry.wallet.InMemorySettings
+import io.github.devnadeemashraf.tapestry.wallet.SettingsContract
 import io.github.devnadeemashraf.tapestry.wallet.Wallet
 import java.time.LocalDateTime
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
-import org.junit.Assert.assertArrayEquals
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -42,15 +41,10 @@ class RoomCardStoreTest : CardStoreContract() {
 }
 
 @RunWith(RobolectricTestRunner::class)
-class DataStoreSettingsTest {
-    @Test fun `remembers the discount and keeps one secret`() = runBlocking {
-        val settings = DataStoreSettings(ApplicationProvider.getApplicationContext())
-        assertEquals(10, settings.discountPercent.first())
-        settings.setDiscount(80)
-        assertEquals(50, settings.discountPercent.first())
-        val secret = settings.cardSecret()
-        assertEquals(32, secret.size)
-        assertFalse(secret.all { it == 0.toByte() })
-        assertArrayEquals(secret, settings.cardSecret())
-    }
+class DataStoreSettingsTest : SettingsContract() {
+    private val context = ApplicationProvider.getApplicationContext<Application>()
+    override val settings = DataStoreSettings(context)
+
+    /** DataStore lives as long as the process, so each test starts by emptying it. */
+    @Before fun forget() = runBlocking { settings.clear() }
 }

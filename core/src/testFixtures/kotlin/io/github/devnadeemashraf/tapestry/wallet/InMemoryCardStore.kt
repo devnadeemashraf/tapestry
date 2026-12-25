@@ -39,5 +39,13 @@ class InMemoryCardStore : CardStore {
 class InMemorySettings(discount: Int = Settings.DEFAULT_DISCOUNT) : Settings {
     override val discountPercent = MutableStateFlow(discount)
     override suspend fun setDiscount(percent: Int) { discountPercent.value = percent.coerceIn(Settings.DISCOUNT_RANGE) }
+    override val lowBalance = MutableStateFlow(LowBalance())
+    override suspend fun setLowBalance(choice: LowBalance) {
+        lowBalance.value = choice.copy(trips = choice.trips.coerceIn(LowBalance.TRIPS_RANGE))
+    }
+    override val warnings = MutableStateFlow(emptySet<String>())
+    override suspend fun setWarnings(keys: Set<String>) { warnings.value = keys }
+    override val checksForUpdates = MutableStateFlow(true)
+    override suspend fun setChecksForUpdates(on: Boolean) { checksForUpdates.value = on }
     override suspend fun cardSecret() = ByteArray(32) { 7 }
 }

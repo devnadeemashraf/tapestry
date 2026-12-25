@@ -9,6 +9,11 @@ Tap your metro card on your Android phone and see its balance, your trips and wh
 <img src="docs/img/trips.png" width="240" alt="Trip list, sample data">
 <img src="docs/img/insights.png" width="240" alt="Monthly spending, sample data">
 </p>
+<p>
+<img src="site/img/mood-soaring.png" width="240" alt="Widget with a happy kite, sample data">
+<img src="site/img/mood-nervous.png" width="240" alt="Widget with a nervous kite, sample data">
+<img src="site/img/mood-angry.png" width="240" alt="Widget with an angry kite, sample data">
+</p>
 
 ## What it does
 
@@ -17,9 +22,12 @@ Tap your metro card on your Android phone and see its balance, your trips and wh
 - Finds top-ups by following the balance from trip to trip.
 - Shows monthly spending, busiest days and regular routes.
 - Estimates what the card discount saved you, 10% by default.
+- Warns you before the balance runs out, if you want it to.
+- Puts a kite on your home screen that gets nervous, then angry, as trips run out.
+- Updates itself when you say so, without a new APK for most changes.
 - Holds several cards in a 3D stack you can swipe, tilt and turn over.
 
-It can't pay at a gate or add money. It has no internet permission, and it stores the last four digits of a card, never the full number.
+It can't pay at a gate or add money. It goes online only to look for its own updates on GitHub, so your cards and trips never leave the phone. It stores the last four digits of a card, never the full number.
 
 > **Status:** the card format isn't public. The reader follows community research and is tested against a simulated card. It hasn't been confirmed on a real card yet. If yours doesn't read, open Settings, copy the scan report and [open an issue](https://github.com/devnadeemashraf/tapestry/issues).
 
@@ -31,8 +39,9 @@ Kotlin, Jetpack Compose and Material 3, with Room and DataStore.
 |---|---|
 | [`:ncmc`](ncmc) | Speaks to the card and decodes it. Plain Kotlin, no Android |
 | [`:core`](core) | Turns gate taps into trips, top-ups and insights. Defines the ports storage must fill |
+| [`:updates`](updates) | Finds, checks, installs and rolls back updates. The only code that goes online |
 | [`:data`](data) | Room and DataStore behind those ports |
-| [`:app`](app) | Compose screens, the 3D card, NFC and wiring |
+| [`:app`](app) | Compose screens, the 3D card, the widget, NFC and wiring |
 | [`site`](site) | Landing page: HTML, CSS and JavaScript with no build step |
 
 Boundaries are enforced by the build and by architecture tests. The reader is fuzzed with 20,000 damaged replies and mutation tested, and every store passes one shared contract test.
@@ -55,7 +64,7 @@ You need JDK 21 and the Android SDK.
 ## Release it
 
 1. Once only, from the project folder, run `powershell -ExecutionPolicy Bypass -File scripts\new-signing-key.ps1 -Name "Your Name"`. It creates the signing key and saves it as Actions secrets.
-2. Push a tag: `git tag v1.0.0`, then `git push origin v1.0.0`.
+2. For each version, follow [Publishing](CONTRIBUTING.md#publishing). The build says whether a change can go out over the air.
 
 GitHub Actions tests the code, builds and signs the APK, records where it was built and publishes the release. To check a download:
 

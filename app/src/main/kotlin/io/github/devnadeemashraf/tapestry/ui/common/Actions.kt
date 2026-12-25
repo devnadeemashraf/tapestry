@@ -14,4 +14,13 @@ data class Actions(
     val restyle: (String, String, Int) -> Unit = { _, _, _ -> },
     val setDiscount: (Int) -> Unit = {},
     val nameStation: (Gate, String) -> Unit = { _, _ -> },
+    val setAlerts: (Boolean) -> Unit = {},
+    val setWarnAt: (Int) -> Unit = {},
+    /** Null when the launcher can't add widgets for apps. */
+    val addWidget: (() -> Unit)? = null,
+    val setUpdateChecks: (Boolean) -> Unit = {},
+    val checkForUpdate: () -> Unit = {},
+    val downloadUpdate: () -> Unit = {},
+    val installUpdate: () -> Unit = {},
+    val restart: () -> Unit = {},
 )

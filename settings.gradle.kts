@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "Tapestry"
-include(":app", ":core", ":data", ":ncmc")
+include(":app", ":core", ":data", ":ncmc", ":updates")

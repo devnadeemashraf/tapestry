@@ -39,9 +39,29 @@ interface CardStore {
     suspend fun untag(gate: Gate)
 }
 
+/** [notify] is null until the rider has said yes or no. [trips] is how many trips count as low. */
+data class LowBalance(val notify: Boolean? = null, val trips: Int = DEFAULT_TRIPS) {
+    companion object {
+        const val DEFAULT_TRIPS = 5
+        val TRIPS_RANGE = 2..10
+    }
+}
+
+/** What the rider chose. `SettingsContract` in the test fixtures defines the behaviour. */
 interface Settings {
     val discountPercent: Flow<Int>
     suspend fun setDiscount(percent: Int)
+
+    val lowBalance: Flow<LowBalance>
+    suspend fun setLowBalance(choice: LowBalance)
+
+    /** Keys of low-balance warnings already given. */
+    val warnings: Flow<Set<String>>
+    suspend fun setWarnings(keys: Set<String>)
+
+    /** Whether the app looks for a new version by itself. It never downloads one by itself. */
+    val checksForUpdates: Flow<Boolean>
+    suspend fun setChecksForUpdates(on: Boolean)
 
     /** Random per install. Keys the hash that recognises a card without storing its number. */
     suspend fun cardSecret(): ByteArray

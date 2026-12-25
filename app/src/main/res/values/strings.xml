@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Tapestry</string>
+    <string name="widget_label">Balance kite</string>
+    <string name="widget_description">Your metro balance, and how your kite feels about it</string>
 </resources>

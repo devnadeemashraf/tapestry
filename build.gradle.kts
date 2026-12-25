@@ -39,11 +39,12 @@ dependencies {
     detektPlugins(libs.compose.rules)
     kover(project(":ncmc"))
     kover(project(":core"))
+    kover(project(":updates"))
 }
 
 kover.reports {
     verify {
-        rule("The card reader and the money rules stay tested") {
+        rule("The card reader, the money rules and the updater stay tested") {
             minBound(90)
         }
     }
@@ -55,5 +56,5 @@ tasks.register("verify") {
     group = "verification"
     description = "Format, static analysis, every test, coverage and Android lint."
     dependsOn("spotlessCheck", "detekt", "koverVerify")
-    dependsOn(":ncmc:test", ":core:test", ":data:testDebugUnitTest", ":app:testDebugUnitTest", ":app:lintRelease")
+    dependsOn(":ncmc:test", ":core:test", ":updates:test", ":app:checkClient", ":data:testDebugUnitTest", ":app:testDebugUnitTest", ":app:lintRelease")
 }

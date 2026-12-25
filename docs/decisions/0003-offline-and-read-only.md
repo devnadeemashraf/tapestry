@@ -1,6 +1,6 @@
 # Stay offline and never write to a card
 
-Status: accepted, 2026-12-25
+Status: accepted, 2026-12-25. The offline half is replaced by [0006](0006-online-for-updates-only.md). Reading only still stands.
 
 ## Context and problem
 

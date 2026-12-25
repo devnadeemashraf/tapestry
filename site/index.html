@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tapestry: see what's left on your metro card</title>
-<meta name="description" content="Tap your RuPay NCMC metro card on your Android phone to see its balance, trips and spending. Free, open source and offline.">
+<meta name="description" content="Tap your RuPay NCMC metro card on your Android phone to see its balance, trips and spending. Free, open source and private.">
 <meta name="theme-color" content="#1c4fd8">
 <meta property="og:title" content="Tapestry">
 <meta property="og:description" content="Tap your metro card on your phone. See the balance, every trip and what the month cost.">
@@ -95,12 +95,28 @@
     </div>
   </section>
 
+  <section class="moods">
+    <div class="copy">
+      <h2 data-knot="11">A kite that worries for you</h2>
+      <p>Put it on your home screen. It flies happily while there's balance to spare, gets nervous when five trips are left, and angry at two. You choose when the worrying starts.</p>
+      <p>Turn on notifications and it warns you in the daytime, before the gate does.</p>
+    </div>
+    <div class="flock">
+      <img src="img/mood-soaring.png" width="900" height="420" alt="Widget with a smiling kite on blue: ₹460, Good wind today" loading="lazy">
+      <img src="img/mood-nervous.png" width="900" height="420" alt="Widget with a nervous kite on yellow: ₹118.50, The string's getting short" loading="lazy">
+      <img src="img/mood-angry.png" width="900" height="420" alt="Widget with an angry kite on pink: ₹68, 2 trips. I'm not laughing" loading="lazy">
+      <img src="img/mood-grounded.png" width="900" height="420" alt="Widget with a kite stuck in a tree: ₹8, I'm stuck in a tree. Top up" loading="lazy">
+      <p class="note">Sample data</p>
+    </div>
+  </section>
+
   <section class="answers">
     <h2 data-knot="7">Before you install it</h2>
     <dl>
       <div><dt>Can I tap my phone at the gate?</dt><dd>No. Only the card can pay, because its keys never leave the chip. Tapestry only reads it.</dd></div>
       <div><dt>Can it add money?</dt><dd>No. Top up and update the card in your bank's app, then scan it in Tapestry to see the new balance.</dd></div>
-      <div><dt>Where does my data go?</dt><dd>Nowhere. The app has no internet permission, so it can't send anything. It keeps only the last four digits of your card number.</dd></div>
+      <div><dt>Where does my data go?</dt><dd>Nowhere. Your cards and trips stay on your phone, and only the last four digits of a card number are kept. The app goes online for one thing: looking for its own updates on GitHub.</dd></div>
+      <div><dt>How do updates work?</dt><dd>The app tells you when a new version is out. You decide when to download it, install it and restart. A few updates change the app's foundations and need the APK again.</dd></div>
       <div><dt>Will it read my card?</dt><dd>It's built for RuPay cards with the NCMC travel wallet. The format isn't published, so Tapestry relies on community research. It has passed tests against a simulated card, but reading a real one is <strong>not confirmed yet</strong>. If yours doesn't work, the app can copy a report for you to share.</dd></div>
     </dl>
   </section>

@@ -95,6 +95,10 @@ input[type=range]::-moz-range-progress { height: 4px; border-radius: 2px; backgr
 input[type=range]::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; margin-top: -12px; background: var(--marigold); rotate: 45deg; border-radius: 4px; border: 0; }
 input[type=range]::-moz-range-thumb { width: 28px; height: 28px; background: var(--marigold); rotate: 45deg; border-radius: 4px; border: 0; }
 .month { grid-template-columns: minmax(0, 430px) minmax(0, 1fr); padding-left: calc(var(--text) + 3vw) !important; }
+.moods .copy { max-width: 820px; }
+.flock { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 1000px; margin-top: 48px; }
+.flock img { width: 100%; height: auto; display: block; }
+.flock .note { grid-column: 1 / -1; font-size: 1rem; }
 .answers { padding-top: 40px !important; }
 .answers dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px clamp(40px, 7vw, 110px); max-width: 1120px; margin-top: 40px; }
 dt { font-weight: 700; font-size: 1.4rem; line-height: 1.25; margin-bottom: 6px; }
@@ -117,6 +121,7 @@ footer { --under: var(--sky); padding: clamp(80px, 11vw, 150px) var(--edge) 36px
   .saved { padding-top: 200px !important; }
   .month { padding-left: var(--text) !important; }
   .month .copy { order: -1; }
+  .flock { gap: 16px; }
   .answers dl { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .button { width: 100%; justify-content: center; }
 }
@@ -124,3 +129,4 @@ footer { --under: var(--sky); padding: clamp(80px, 11vw, 150px) var(--edge) 36px
   html { scroll-behavior: auto; }
   .knot, .button { transition: none; }
 }
+@media (max-width: 560px) { .flock { grid-template-columns: minmax(0, 1fr); } }

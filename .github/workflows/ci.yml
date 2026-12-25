@@ -55,15 +55,17 @@ jobs:
             gradle/*.versions.toml
             app/src/test/resources/robolectric.properties
       - run: >-
-          ./gradlew :ncmc:test :core:test :data:testDebugUnitTest :app:testDebugUnitTest
-          :app:lintRelease :app:assembleRelease -Proborazzi.test.record=true --continue
+          ./gradlew :ncmc:test :core:test :updates:test :data:testDebugUnitTest :app:testDebugUnitTest
+          :app:checkClient :app:lintRelease :app:assembleRelease -Proborazzi.test.record=true --continue
       - name: Check permissions and size
         run: |
           apk=app/build/outputs/apk/release/app-release-unsigned.apk
           aapt2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
           "$aapt2" dump permissions "$apk" | tee permissions.txt
-          if grep -q 'android.permission.INTERNET' permissions.txt; then
-            echo "::error::Tapestry promises to stay offline, but this build asks for internet access."
+          extra=$(sed -n "s/^uses-permission: name='\([^']*\)'.*/\1/p" permissions.txt | grep -vxE \
+            'android\.permission\.(NFC|INTERNET|POST_NOTIFICATIONS|RECEIVE_BOOT_COMPLETED)|io\.github\.devnadeemashraf\.tapestry\.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION' || true)
+          if [ -n "$extra" ]; then
+            echo "::error::This build asks for more than Tapestry promises: $extra"
             exit 1
           fi
           size=$(stat -c %s "$apk")

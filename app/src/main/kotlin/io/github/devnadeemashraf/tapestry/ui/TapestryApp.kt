@@ -35,6 +35,8 @@ import io.github.devnadeemashraf.tapestry.ui.scan.ScanSheet
 import io.github.devnadeemashraf.tapestry.ui.settings.SettingsScreen
 import io.github.devnadeemashraf.tapestry.ui.trips.TripSheet
 import io.github.devnadeemashraf.tapestry.ui.trips.TripsScreen
+import io.github.devnadeemashraf.tapestry.ui.update.RestartPrompt
+import io.github.devnadeemashraf.tapestry.updates.UpdateState
 
 enum class Tab(val label: String, @DrawableRes val icon: Int, @DrawableRes val active: Int) {
     CARD("Card", R.drawable.ic_card, R.drawable.ic_card_filled),
@@ -43,15 +45,25 @@ enum class Tab(val label: String, @DrawableRes val icon: Int, @DrawableRes val a
 }
 
 @Composable
-internal fun TapestryApp(model: AppViewModel, openNfcSettings: () -> Unit) {
+internal fun TapestryApp(
+    model: AppViewModel,
+    openNfcSettings: () -> Unit,
+    setAlerts: (Boolean) -> Unit,
+    addWidget: (() -> Unit)?,
+    restart: () -> Unit,
+    justUpdated: Boolean,
+) {
     val state by model.state.collectAsStateWithLifecycle()
     val scan by model.scan.collectAsStateWithLifecycle()
     val nfc by model.nfc.collectAsStateWithLifecycle()
     val report by model.report.collectAsStateWithLifecycle()
+    val update by model.update.collectAsStateWithLifecycle()
     val actions = remember(model) {
         Actions(
             model::select, model::openScan, model::closeScan, openNfcSettings, model::addSamples, model::removeSamples,
             model::removeCard, model::restyle, model::setDiscount, model::nameStation,
+            setAlerts, model::setWarnAt, addWidget, model::setChecksForUpdates, model::checkForUpdate, model::downloadUpdate,
+            model::installUpdate, restart,
         )
     }
     val haptics = LocalHapticFeedback.current
@@ -59,7 +71,7 @@ internal fun TapestryApp(model: AppViewModel, openNfcSettings: () -> Unit) {
         if (scan is ScanState.Done) haptics.performHapticFeedback(HapticFeedbackType.Confirm)
         if (scan is ScanState.Failed) haptics.performHapticFeedback(HapticFeedbackType.Reject)
     }
-    TapestryContent(state, scan, nfc, report, model.stations, actions)
+    TapestryContent(state, scan, nfc, report, model.stations, actions, update = update, justUpdated = justUpdated)
 }
 
 @Composable
@@ -72,6 +84,8 @@ internal fun TapestryContent(
     actions: Actions,
     initialTab: Tab = Tab.CARD,
     initialSettings: Boolean = false,
+    update: UpdateState = UpdateState.Idle,
+    justUpdated: Boolean = false,
 ) {
     var tab by rememberSaveable { mutableStateOf(initialTab) }
     var settings by rememberSaveable { mutableStateOf(initialSettings) }
@@ -79,7 +93,7 @@ internal fun TapestryContent(
 
     if (settings) {
         BackHandler { settings = false }
-        SettingsScreen(state, report, actions, onBack = { settings = false })
+        SettingsScreen(state, update, report, actions, onBack = { settings = false })
     } else {
         BackHandler(enabled = tab != Tab.CARD) { tab = Tab.CARD }
         NavigationSuiteScaffold(
@@ -96,7 +110,7 @@ internal fun TapestryContent(
         ) {
             AnimatedContent(tab, transitionSpec = { fadeIn(tween(180, 60)) togetherWith fadeOut(tween(60)) }, label = "tab") {
                 when (it) {
-                    Tab.CARD -> HomeScreen(state, nfc, actions, { settings = true }, { tab = Tab.TRIPS }, { ride -> openRide = ride.id })
+                    Tab.CARD -> HomeScreen(state, nfc, update, justUpdated, actions, { settings = true }, { tab = Tab.TRIPS }, { ride -> openRide = ride.id })
                     Tab.TRIPS -> TripsScreen(state, actions) { ride -> openRide = ride.id }
                     Tab.INSIGHTS -> InsightsScreen(state, actions, openSettings = { settings = true })
                 }
@@ -106,5 +120,6 @@ internal fun TapestryContent(
 
     val ride: Ride? = openRide?.let { id -> state.selected?.timeline?.rides?.firstOrNull { it.id == id } }
     if (ride != null) TripSheet(ride, state, stations, actions, onDismiss = { openRide = null })
+    RestartPrompt(update, actions.restart)
     if (scan != ScanState.Hidden) ScanSheet(scan, nfc, state, actions)
 }

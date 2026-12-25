@@ -15,7 +15,7 @@ class ArchitectureTest {
     private fun check(rule: ArchRule) = rule.check(classes)
 
     @Test fun `every layer is being looked at`() {
-        for (layer in listOf("ncmc", "domain", "wallet", "data", "nfc", "presentation", "ui")) {
+        for (layer in listOf("ncmc", "domain", "mood", "wallet", "data", "nfc", "presentation", "ui", "updates", "update", "mascot", "companion")) {
             assertTrue(layer, classes.any { it.packageName.startsWith("$root.$layer") })
         }
     }
@@ -54,9 +54,18 @@ class ArchitectureTest {
 
     @Test fun `screens have no cycles`() = check(slices().matching("$root.ui.(*)..").should().beFreeOfCycles())
 
-    @Test fun `nothing opens a network connection`() = check(
-        noClasses().that().resideInAPackage("$root..").should().dependOnClassesThat()
+    @Test fun `only the update source goes online`() = check(
+        noClasses().that().resideInAPackage("$root..").and().doNotHaveFullyQualifiedName("$root.updates.GitHubReleases").should().dependOnClassesThat()
             .resideInAnyPackage("java.net..", "javax.net..", "okhttp3..", "android.webkit.."),
+    )
+
+    @Test fun `updates know nothing about cards`() = check(
+        noClasses().that().resideInAnyPackage("$root.updates..", "$root.update..").should().dependOnClassesThat()
+            .resideInAnyPackage("$root.wallet..", "$root.domain..", "$root.ncmc..", "$root.data..", "$root.mood.."),
+    )
+
+    @Test fun `moods do not depend on Android`() = check(
+        noClasses().that().resideInAPackage("$root.mood..").should().dependOnClassesThat().resideInAnyPackage("android..", "androidx.."),
     )
 
     private companion object {

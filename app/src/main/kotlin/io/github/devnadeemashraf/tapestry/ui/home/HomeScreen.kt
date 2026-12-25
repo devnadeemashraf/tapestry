@@ -46,9 +46,9 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import io.github.devnadeemashraf.tapestry.R
-import io.github.devnadeemashraf.tapestry.domain.Insights
 import io.github.devnadeemashraf.tapestry.domain.Ride
 import io.github.devnadeemashraf.tapestry.domain.rupees
+import io.github.devnadeemashraf.tapestry.mood.Moods
 import io.github.devnadeemashraf.tapestry.presentation.AppState
 import io.github.devnadeemashraf.tapestry.presentation.NfcStatus
 import io.github.devnadeemashraf.tapestry.ui.card.CARD_RATIO
@@ -69,12 +69,15 @@ import io.github.devnadeemashraf.tapestry.ui.common.threadFromCard
 import io.github.devnadeemashraf.tapestry.ui.theme.Ink
 import io.github.devnadeemashraf.tapestry.ui.theme.Marigold
 import io.github.devnadeemashraf.tapestry.ui.theme.sky
+import io.github.devnadeemashraf.tapestry.updates.UpdateState
 import io.github.devnadeemashraf.tapestry.wallet.TravelCard
 
 @Composable
 internal fun HomeScreen(
     state: AppState,
     nfc: NfcStatus,
+    update: UpdateState,
+    justUpdated: Boolean,
     actions: Actions,
     openSettings: () -> Unit,
     openTrips: () -> Unit,
@@ -90,7 +93,7 @@ internal fun HomeScreen(
             val wide = maxWidth >= WideFrom
             LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
                 item(key = "sky") {
-                    Sky(openSettings, wide) {
+                    Sky(openSettings, wide, { HomeNotice(state, update, justUpdated, actions, openSettings) }) {
                         if (card == null) BlankCard()
                         else {
                             CardDeck(state.cards, card, actions.select, Modifier.widthIn(max = DeckWidth))
@@ -134,7 +137,7 @@ private fun LazyListScope.recentTrips(card: TravelCard, state: AppState, openTri
 }
 
 @Composable
-private fun Sky(openSettings: () -> Unit, wide: Boolean, content: @Composable () -> Unit) {
+private fun Sky(openSettings: () -> Unit, wide: Boolean, notice: @Composable () -> Unit, content: @Composable () -> Unit) {
     val sky = MaterialTheme.sky
     Column(
         Modifier.fillMaxWidth().background(sky.sky).statusBarsPadding().padding(bottom = SKY_BELOW_CARD.dp),
@@ -144,6 +147,7 @@ private fun Sky(openSettings: () -> Unit, wide: Boolean, content: @Composable ()
             Text("Tapestry", Modifier.weight(1f).semantics { heading() }, style = MaterialTheme.typography.headlineSmall, color = sky.onSky)
             IconButton(openSettings) { Icon(painterResource(R.drawable.ic_settings), "Settings", tint = sky.onSky) }
         }
+        notice()
         // Side by side when wide. On a phone the deck is the only child, so it sits in the middle.
         Row(
             if (wide) Modifier.fillMaxWidth().padding(start = DeckStart, end = 24.dp, top = 36.dp)
@@ -190,9 +194,13 @@ private fun Balance(
         } else {
             val shown by animateIntAsState(balance.toInt(), tween(600), label = "balance")
             Text(rupees(shown.toLong()), style = MaterialTheme.typography.displayLarge, color = ink, maxLines = 1)
-            Insights.ridesLeft(card.timeline, balance)?.let { left ->
+            state.tripsLeft(card)?.let { left ->
                 Text(
-                    if (left == 0) "Not enough for a usual trip" else "About ${plural(left, "more trip")}",
+                    when {
+                        left > 0 -> "About ${plural(left, "more trip")}"
+                        Moods.isSurelyEmpty(card) -> "Not enough for a usual trip"
+                        else -> "Probably not enough for a usual trip"
+                    },
                     style = MaterialTheme.typography.titleMedium,
                     color = if (left <= FEW_TRIPS) warning else ink,
                 )
@@ -249,7 +257,7 @@ private fun Welcome(nfc: NfcStatus, actions: Actions) {
             FilledTonalButton(actions.addSamples) { Text("Try sample cards") }
         }
         Text(
-            "Your card data stays on this phone. Tapestry can't go online.",
+            "Your card data stays on this phone. Tapestry only goes online to look for its own updates.",
             Modifier.padding(top = 12.dp),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,

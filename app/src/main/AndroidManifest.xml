@@ -1,17 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- No INTERNET permission: card data cannot leave the phone. -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<!-- A change here can't reach phones over the air. It needs a new client version: see CONTRIBUTING.md. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.NFC" />
+    <!-- Only the :updates module goes online, to fetch new versions from GitHub. ArchitectureTest keeps it so. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Keeps the balance watch going after the phone restarts. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-feature android:name="android.hardware.nfc" android:required="false" />
 
     <application
         android:name=".TapestryApplication"
         android:allowBackup="false"
+        android:appComponentFactory="io.github.devnadeemashraf.tapestry.update.PatchFactory"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Tapestry.Starting">
+        android:theme="@style/Theme.Tapestry.Starting"
+        android:usesCleartextTraffic="false"
+        tools:replace="android:appComponentFactory"
+        tools:targetApi="p">
+        <meta-data
+            android:name="tapestry.client"
+            android:value="${client}" />
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -22,5 +35,29 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".update.RestartActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:process=":restart"
+            android:theme="@style/Theme.Tapestry" />
+
+        <receiver
+            android:name=".companion.KiteWidget"
+            android:exported="false"
+            android:label="@string/widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info" />
+        </receiver>
+
+        <service
+            android:name=".companion.BalanceWatch"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
     </application>
 </manifest>

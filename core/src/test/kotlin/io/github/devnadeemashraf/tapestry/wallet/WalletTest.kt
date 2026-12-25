@@ -116,3 +116,7 @@ class WalletTest {
         assertNull(only().timeline.rides.first().to.name)
     }
 }
+
+class InMemorySettingsTest : SettingsContract() {
+    override val settings = InMemorySettings()
+}

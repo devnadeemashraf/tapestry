@@ -1,13 +1,8 @@
 package io.github.devnadeemashraf.tapestry
 
-import io.github.devnadeemashraf.tapestry.domain.StationBook
 import io.github.devnadeemashraf.tapestry.ncmc.NotNcmcException
-import io.github.devnadeemashraf.tapestry.presentation.AppViewModel
 import io.github.devnadeemashraf.tapestry.presentation.ScanState
 import io.github.devnadeemashraf.tapestry.presentation.ScanState.Reason
-import io.github.devnadeemashraf.tapestry.wallet.InMemoryCardStore
-import io.github.devnadeemashraf.tapestry.wallet.InMemorySettings
-import io.github.devnadeemashraf.tapestry.wallet.Wallet
 import java.io.IOException
 import java.time.LocalDateTime
 import kotlinx.coroutines.Dispatchers
@@ -21,19 +16,13 @@ import org.junit.Test
 
 class ScanFailureTest {
     private val now = { LocalDateTime.of(2026, 12, 25, 10, 0) }
-    private val book = StationBook(emptyMap(), emptyMap())
 
     @Before fun setMain() = Dispatchers.setMain(Dispatchers.Unconfined)
 
     @After fun resetMain() = Dispatchers.resetMain()
 
-    private fun model(): AppViewModel {
-        val settings = InMemorySettings()
-        return AppViewModel(Wallet(InMemoryCardStore(), settings, book, now = now), settings, book, now, io = Dispatchers.Unconfined)
-    }
-
     private fun scan(reply: () -> ByteArray): ScanState {
-        val model = model()
+        val model = testModel(now)
         var closed = false
         model.onCard({ reply() }, { closed = true })
         assertTrue("the card connection must always be closed", closed)

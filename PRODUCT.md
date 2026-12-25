@@ -28,7 +28,9 @@ Used one-handed, standing, at a gate, on a platform or in a train. Top-ups happe
 - Savings are an estimate from a user-adjustable discount, 10% by default (Lucknow Metro's NCMC discount).
 - Multiple cards. Data stays on the device.
 - Full card number is never stored; last four digits only.
-- Terms: card, balance, trip, top-up, scan.
+- The balance is only known at a scan. Between scans, trips left are an estimate.
+- Updates never download, install or restart by themselves.
+- Terms: card, balance, trip, top-up, scan, update.
 
 ## Brand Commitments
 - Name: Tapestry (tap; each tap is a thread).
@@ -41,7 +43,7 @@ No users, reviews, ratings or press. Demonstration data must be labelled as samp
 1. The card is the hero; balance answers first.
 2. Never invent a number. Label estimates.
 3. A scan is the only chore.
-4. Private by construction: no network permission.
+4. Private by construction: only the updater goes online, and it can't see card data.
 
 ## Accessibility & Inclusion
 WCAG AA contrast, TalkBack labels, 48dp targets, font scaling, Remove animations honoured.
