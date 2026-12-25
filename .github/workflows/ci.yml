@@ -48,6 +48,12 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: gradle
+          # Names the test setup too, so this cache is separate and holds the large Robolectric downloads.
+          cache-dependency-path: |
+            **/*.gradle*
+            **/gradle-wrapper.properties
+            gradle/*.versions.toml
+            app/src/test/resources/robolectric.properties
       - run: >-
           ./gradlew :ncmc:test :core:test :data:testDebugUnitTest :app:testDebugUnitTest
           :app:lintRelease :app:assembleRelease -Proborazzi.test.record=true --continue
