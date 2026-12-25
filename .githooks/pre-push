@@ -1,2 +1,2 @@
 #!/bin/sh
-exec ./gradlew --quiet :ncmc:test :core:test :data:testDebugUnitTest :app:testDebugUnitTest
+exec ./gradlew --quiet :ncmc:test :core:test :updates:test :data:testDebugUnitTest :app:testDebugUnitTest
